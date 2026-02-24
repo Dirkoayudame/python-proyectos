@@ -1,0 +1,12 @@
+fecha,canal,region,categoria,monto,unidades,ticket_promedio,mes,trimestre,dia_semana
+2026-01-02,Web,Norte,Electronica,1200,2,600.0,2026-01,2026Q1,Friday
+2026-01-03,App,Centro,Hogar,350,1,350.0,2026-01,2026Q1,Saturday
+2026-01-05,Web,Norte,Electronica,890,1,890.0,2026-01,2026Q1,Monday
+2026-01-10,Tienda,Sur,Hogar,410,1,410.0,2026-01,2026Q1,Saturday
+2026-02-01,App,Centro,Moda,150,2,75.0,2026-02,2026Q1,Sunday
+2026-02-07,Web,Norte,Moda,220,2,110.0,2026-02,2026Q1,Saturday
+2026-02-10,Tienda,Sur,Hogar,690,1,690.0,2026-02,2026Q1,Tuesday
+2026-02-14,App,Centro,Moda,199,1,199.0,2026-02,2026Q1,Saturday
+2026-02-21,Web,Norte,Electronica,999,1,999.0,2026-02,2026Q1,Saturday
+2026-03-02,Tienda,Sur,Hogar,470,1,470.0,2026-03,2026Q1,Monday
+2026-03-06,App,Centro,Moda,280,2,140.0,2026-03,2026Q1,Friday

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python Portfolio Suite</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #101a2e;
+      --card: rgba(16, 26, 46, 0.78);
+      --text: #e5eefc;
+      --muted: #9fb2cc;
+      --line: rgba(159, 178, 204, 0.25);
+      --accent: #22d3ee;
+      --accent-2: #34d399;
+      --shadow: 0 18px 50px rgba(2, 8, 23, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "IBM Plex Sans", "Segoe UI", Inter, system-ui, sans-serif;
+      background:
+        radial-gradient(1200px 600px at -10% -10%, rgba(34, 211, 238, 0.18), transparent 60%),
+        radial-gradient(900px 500px at 110% -10%, rgba(52, 211, 153, 0.16), transparent 55%),
+        linear-gradient(160deg, var(--bg), #0e1628 70%);
+      min-height: 100vh;
+    }
+
+    .wrap {
+      width: min(1180px, 92vw);
+      margin: 24px auto 52px;
+    }
+
+    .hero {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16, 26, 46, 0.92), rgba(16, 26, 46, 0.72));
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: .2px;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 5px 11px;
+      background: linear-gradient(180deg, rgba(34, 211, 238, .18), rgba(52, 211, 153, .12));
+      font-size: .82rem;
+      color: #d9f8ff;
+    }
+
+    .toolbar {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1.3fr .9fr .8fr;
+    }
+
+    input, select, button {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(16, 26, 46, .75);
+      color: var(--text);
+      font: inherit;
+      padding: 10px 12px;
+    }
+
+    button {
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(34, 211, 238, .28), rgba(52, 211, 153, .22));
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(34,211,238,.2); }
+
+    .section { margin-top: 18px; }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: #cde7ff;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      min-height: 186px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 620;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.35;
+      margin: 8px 0 0;
+    }
+
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .tag {
+      font-size: .76rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: #d8e7fb;
+      padding: 3px 8px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-link {
+      text-decoration: none;
+      text-align: center;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      color: var(--text);
+      background: rgba(255,255,255,.03);
+      font-size: .86rem;
+    }
+
+    .btn-link.primary {
+      background: linear-gradient(140deg, rgba(34, 211, 238, .22), rgba(52, 211, 153, .18));
+    }
+
+    .empty {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .grid { grid-template-columns: 1fr; }
+      .toolbar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1>Python Portfolio Suite</h1>
+      <div class="sub">Landing profesional para presentar 16 apps de producto, data, backend e IA.</div>
+      <div class="badges" id="heroBadges"></div>
+      <div class="toolbar">
+        <input id="search" placeholder="Buscar proyecto, stack o keyword..." />
+        <select id="groupFilter">
+          <option value="all">Todos los grupos</option>
+          <option value="Base">Base</option>
+          <option value="Agregados">Agregados</option>
+          <option value="WOW">WOW</option>
+        </select>
+        <button id="openSuite">Abrir suite local</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Proyectos</h2>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" style="display:none;">No hay resultados con ese filtro.</div>
+    </section>
+  </main>
+
+  <script>
+    const projects = [
+      {t:'Todo Moderno', d:'Gestión de tareas con prioridades, filtros y progreso.', tags:['Streamlit','Pandas'], g:'Base', p:'pages/1_Todo_Moderno.py'},
+      {t:'Dashboard de Gastos', d:'KPIs financieros con visualización interactiva.', tags:['Streamlit','Plotly'], g:'Base', p:'pages/2_Dashboard_Gastos.py'},
+      {t:'Buscador de Películas', d:'Consulta API pública y muestra resultados visuales.', tags:['Streamlit','Requests'], g:'Base', p:'pages/3_Buscador_Peliculas.py'},
+      {t:'API REST de Tareas', d:'FastAPI + JWT + SQLite + frontend Streamlit.', tags:['FastAPI','JWT','SQLite'], g:'Agregados', p:'pages/4_API_REST_Tareas.py'},
+      {t:'E-commerce Mini', d:'Catálogo, carrito, checkout simulado y admin.', tags:['Backend','CRUD','SQLite'], g:'Agregados', p:'pages/5_Ecommerce_Mini.py'},
+      {t:'Kanban Tipo Trello', d:'Tablero funcional con edición y persistencia.', tags:['Kanban','UX','SQLite'], g:'Agregados', p:'pages/6_Kanban_Trello.py'},
+      {t:'Sistema de Reservas', d:'Agenda de citas con disponibilidad y panel admin.', tags:['Calendario','CRUD','SQLite'], g:'Agregados', p:'pages/7_Sistema_Reservas.py'},
+      {t:'ETL + Dashboard', d:'Pipeline ETL y KPI dashboard.', tags:['ETL','Pandas','Plotly'], g:'Agregados', p:'pages/8_ETL_Dashboard.py'},
+      {t:'Análisis de Sentimientos', d:'Clasificación de reseñas individual y por lote.', tags:['NLP','Pandas','Plotly'], g:'Agregados', p:'pages/9_Analisis_Sentimientos.py'},
+      {t:'Chatbot RAG', d:'RAG baseline con retrieval local.', tags:['RAG','LLM','Streamlit'], g:'Agregados', p:'pages/10_Chatbot_RAG.py'},
+      {t:'Monitor de Precios', d:'Histórico y alertas por precio objetivo.', tags:['Monitoreo','Alertas','Plotly'], g:'Agregados', p:'pages/11_Monitor_Precios.py'},
+      {t:'Inventario + Reportes', d:'Control de stock y reportes exportables.', tags:['Inventario','Reportes','Plotly'], g:'Agregados', p:'pages/12_Inventario_Reportes.py'},
+      {t:'Recomendador', d:'Motor content-based por similitud de tags.', tags:['ML','Pandas'], g:'Agregados', p:'pages/13_Recomendador.py'},
+      {t:'AI Analytics Copilot', d:'Preguntas naturales sobre CSV + insights automáticos.', tags:['AI','Pandas','Plotly'], g:'WOW', p:'pages/14_AI_Analytics_Copilot.py'},
+      {t:'Realtime Ops Monitor', d:'Observabilidad en vivo con SLA/alertas (simulado).', tags:['Realtime','Ops','Plotly'], g:'WOW', p:'pages/15_Realtime_Ops_Monitor.py'},
+      {t:'Document Intelligence Suite', d:'Extracción estructurada y validación de documentos.', tags:['Document AI','NLP','JSON'], g:'WOW', p:'pages/16_Document_Intelligence.py'}
+    ];
+
+    const suiteUrl = 'http://localhost:8501';
+    const searchEl = document.getElementById('search');
+    const groupEl = document.getElementById('groupFilter');
+    const grid = document.getElementById('grid');
+    const empty = document.getElementById('empty');
+
+    document.getElementById('openSuite').addEventListener('click', () => {
+      window.open(suiteUrl, '_blank');
+    });
+
+    function renderBadges() {
+      const tags = new Set(projects.flatMap(p => p.tags));
+      document.getElementById('heroBadges').innerHTML = `
+        <span class="badge">${projects.length} proyectos</span>
+        <span class="badge">${tags.size} stacks/skills</span>
+        <span class="badge">Base + Avanzado + WOW</span>
+      `;
+    }
+
+    function card(project) {
+      const tags = project.tags.map(t => `<span class="tag">${t}</span>`).join('');
+      return `
+        <article class="card">
+          <div>
+            <h3 class="title">${project.t}</h3>
+            <p class="desc">${project.d}</p>
+          </div>
+          <div>
+            <div class="tags">${tags}</div>
+            <div class="actions" style="margin-top:10px;">
+              <a class="btn-link primary" href="${suiteUrl}" target="_blank" rel="noreferrer">Abrir Suite</a>
+              <button onclick="navigator.clipboard.writeText('streamlit run ${project.p.replace('pages/','').replace('.py','/main.py')}')">Copiar cmd</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const q = searchEl.value.trim().toLowerCase();
+      const g = groupEl.value;
+
+      const data = projects.filter(p => {
+        const txt = `${p.t} ${p.d} ${p.tags.join(' ')}`.toLowerCase();
+        const okQ = !q || txt.includes(q);
+        const okG = g === 'all' || p.g === g;
+        return okQ && okG;
+      });
+
+      grid.innerHTML = data.map(card).join('');
+      empty.style.display = data.length ? 'none' : 'block';
+    }
+
+    searchEl.addEventListener('input', render);
+    groupEl.addEventListener('change', render);
+
+    renderBadges();
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "07_job_queue_bullmq",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev": "node src/index.js"},
+  "dependencies": {"bullmq": "^5.34.10", "ioredis": "^5.4.1"}
+}

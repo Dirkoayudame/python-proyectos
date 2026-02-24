@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Node Portfolio Suite</title>
+<style>
+:root{--bg:#0a0f1d;--card:#121b30d0;--line:#2b3a59;--txt:#e7efff;--mut:#9db0d0;--a:#22d3ee;--b:#34d399}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font-family:Inter,Segoe UI,Arial,sans-serif;background:radial-gradient(900px 450px at -10% -20%,#22d3ee2a,transparent),radial-gradient(800px 400px at 110% -10%,#34d39924,transparent),linear-gradient(160deg,var(--bg),#101a2e)}
+.wrap{width:min(1100px,92vw);margin:24px auto}.hero,.card{border:1px solid var(--line);background:var(--card);border-radius:16px;box-shadow:0 18px 44px #02081766}
+.hero{padding:20px}.sub{color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.card{padding:14px}
+.tag{display:inline-block;padding:4px 8px;border-radius:999px;border:1px solid var(--line);margin-right:6px;font-size:.78rem;color:#cfe9ff}
+a.btn{display:inline-block;margin-top:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);text-decoration:none;color:var(--txt);background:linear-gradient(135deg,#22d3ee33,#34d3992a)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style></head><body><main class="wrap">
+<section class="hero"><h1 style="margin:0">Node Portfolio Suite</h1><p class="sub">8 proyectos backend/time-real listos para entrevistas técnicas.</p></section>
+<section class="grid" id="grid"></section>
+</main>
+<script>
+const apps=[
+['Express CRUD API','REST con validación y estructura limpia',['Node','Express','REST'],'01_express_crud_api'],
+['Realtime Chat Socket.IO','Sala de chat en vivo',['Node','Socket.IO','Realtime'],'02_realtime_chat_socketio'],
+['Auth JWT API','Login/registro con roles',['Node','JWT','Auth'],'03_auth_jwt_api'],
+['Ecommerce API SQLite','Productos, carrito y órdenes',['Node','SQLite','API'],'04_ecommerce_api_sqlite'],
+['File Upload Service','Subida de archivos segura',['Node','Multer','Storage'],'05_file_upload_service'],
+['Realtime Notifications (SSE)','Eventos push sin polling',['Node','SSE','Realtime'],'06_realtime_notifications'],
+['Job Queue BullMQ','Procesamiento asíncrono con Redis',['Node','BullMQ','Workers'],'07_job_queue_bullmq'],
+['GraphQL API','Consultas/mutaciones con Apollo',['Node','GraphQL','Apollo'],'08_graphql_api']
+];
+const grid=document.getElementById('grid');
+for(const [t,d,tags,p] of apps){
+ const el=document.createElement('article');el.className='card';
+ el.innerHTML=`<h3 style="margin:0 0 6px">${t}</h3><div class="sub">${d}</div><div style="margin-top:8px">${tags.map(x=>`<span class='tag'>${x}</span>`).join('')}</div><a class='btn' href='./${p}/README.md'>Ver proyecto</a>`;
+ grid.appendChild(el);
+}
+</script></body></html>
