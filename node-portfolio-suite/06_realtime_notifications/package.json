@@ -1,7 +1,0 @@
-{
-  "name": "06_realtime_notifications",
-  "version": "1.0.0",
-  "type": "module",
-  "scripts": {"dev": "node src/index.js"},
-  "dependencies": {"express": "^4.19.2"}
-}
